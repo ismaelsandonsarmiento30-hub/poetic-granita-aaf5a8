@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inicio | Banco Agrario de Colombia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+<style>
+  :root {
+    --verde: #1a6e2e;
+    --verde-oscuro: #0f4a1c;
+    --verde-claro: #2d9144;
+    --verde-suave: #e8f5ec;
+    --dorado: #c8993a;
+    --dorado-claro: #f0c96b;
+    --gris: #f5f5f3;
+    --gris-medio: #e0ddd8;
+    --texto: #1c1c1a;
+    --texto-suave: #5a5a56;
+    --blanco: #ffffff;
+    --sombra: 0 4px 24px rgba(15,74,28,0.10);
+    --radio: 14px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--texto);
+    background: var(--blanco);
+    overflow-x: hidden;
+  }
+
+  /* ── GOV BAR ── */
+  .gov-bar {
+    background: var(--verde-oscuro);
+    padding: 8px 0;
+    font-size: 12px;
+    color: rgba(255,255,255,0.75);
+  }
+  .gov-bar .inner {
+    max-width: 1200px;
+    margin: auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .gov-bar a { color: rgba(255,255,255,0.8); text-decoration: none; }
+  .gov-bar .gov-logo {
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    color: var(--dorado-claro);
+  }
+  .gov-bar .gov-links { display: flex; gap: 20px; }
+
+  /* ── NAVBAR ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--blanco);
+    border-bottom: 2px solid var(--verde-suave);
+    box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+  }
+  .nav-inner {
+    max-width: 1200px;
+    margin: auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 68px;
+    gap: 16px;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+  .logo-icon {
+    width: 44px;
+    height: 44px;
+    background: var(--verde);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 22px;
+  }
+  .logo-text {
+    line-height: 1.2;
+  }
+  .logo-text strong {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    color: var(--verde-oscuro);
+  }
+  .logo-text span {
+    font-size: 11px;
+    color: var(--texto-suave);
+    letter-spacing: 0.5px;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--texto);
+    font-size: 14px;
+    font-weight: 500;
+    padding: 8px 14px;
+    border-radius: 8px;
+    transition: all .2s;
+  }
+  .nav-links a:hover, .nav-links a.active {
+    background: var(--verde-suave);
+    color: var(--verde);
+  }
+  .nav-subnav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn-pse {
+    background: transparent;
+    border: 1.5px solid var(--verde);
+    color: var(--verde);
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all .2s;
+  }
+  .btn-pse:hover { background: var(--verde); color: white; }
+  .btn-banca {
+    background: var(--verde);
+    color: white;
+    padding: 8px 18px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all .2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn-banca:hover { background: var(--verde-oscuro); }
+
+  /* ── HERO SLIDER ── */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    height: 520px;
+    background: var(--verde-oscuro);
+  }
+  .slides {
+    display: flex;
+    height: 100%;
+    transition: transform .6s cubic-bezier(.4,0,.2,1);
+  }
+  .slide {
+    min-width: 100%;
+    height: 100%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+  .slide-bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    transform: scale(1.04);
+    transition: transform 8s ease;
+  }
+  .slide.active .slide-bg { transform: scale(1); }
+  .slide::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(10,50,18,.82) 0%, rgba(10,50,18,.45) 50%, rgba(10,50,18,.15) 100%);
+  }
+  .slide-content {
+    position: relative;
+    z-index: 2;
+    max-width: 1200px;
+    margin: auto;
+    padding: 0 48px;
+    width: 100%;
+  }
+  .slide-tag {
+    display: inline-block;
+    background: var(--dorado);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 4px;
+    margin-bottom: 18px;
+    opacity: 0;
+    transform: translateY(12px);
+    transition: all .5s .1s;
+  }
+  .slide.active .slide-tag { opacity: 1; transform: none; }
+  .slide-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 52px);
+    color: white;
+    max-width: 560px;
+    line-height: 1.15;
+    margin-bottom: 20px;
+    opacity: 0;
+    transform: translateY(16px);
+    transition: all .5s .2s;
+  }
+  .slide.active .slide-title { opacity: 1; transform: none; }
+  .slide-desc {
+    color: rgba(255,255,255,.82);
+    font-size: 16px;
+    max-width: 420px;
+    line-height: 1.6;
+    margin-bottom: 28px;
+    opacity: 0;
+    transform: translateY(12px);
+    transition: all .5s .3s;
+  }
+  .slide.active .slide-desc { opacity: 1; transform: none; }
+  .slide-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--dorado);
+    color: white;
+    padding: 13px 28px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 15px;
+    text-decoration: none;
+    transition: all .2s;
+    opacity: 0;
+    transform: translateY(12px);
+    transition: background .2s, opacity .5s .4s, transform .5s .4s;
+  }
+  .slide.active .slide-btn { opacity: 1; transform: none; }
+  .slide-btn:hover { background: var(--dorado-claro); color: var(--texto); }
+
+  .hero-dots {
+    position: absolute;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+    z-index: 10;
+  }
+  .dot {
+    width: 8px; height: 8px;
+    border-radius: 4px;
+    background: rgba(255,255,255,.4);
+    cursor: pointer;
+    transition: all .3s;
+  }
+  .dot.active { width: 28px; background: var(--dorado); }
+
+  .hero-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    background: rgba(255,255,255,.15);
+    backdrop-filter: blur(8px);
+    border: none;
+    color: white;
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all .2s;
+  }
+  .hero-arrow:hover { background: rgba(255,255,255,.28); }
+  .hero-arrow.prev { left: 24px; }
+  .hero-arrow.next { right: 24px; }
+
+  /* ── QUICK LINKS ── */
+  .quick {
+    background: var(--verde);
+    padding: 0;
+  }
+  .quick-inner {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .quick-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 20px 24px;
+    color: white;
+    text-decoration: none;
+    border-right: 1px solid rgba(255,255,255,.15);
+    transition: background .2s;
+  }
+  .quick-item:last-child { border-right: none; }
+  .quick-item:hover { background: var(--verde-oscuro); }
+  .quick-icon {
+    width: 42px; height: 42px;
+    background: rgba(255,255,255,.15);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .quick-label { font-size: 13px; font-weight: 600; line-height: 1.3; }
+  .quick-sub { font-size: 11px; opacity: .7; margin-top: 2px; }
+
+  /* ── SECTION TITLE ── */
+  .section-header {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+  .section-tag {
+    display: inline-block;
+    background: var(--verde-suave);
+    color: var(--verde);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(26px, 3vw, 38px);
+    color: var(--verde-oscuro);
+    line-height: 1.2;
+  }
+  .section-line {
+    width: 56px;
+    height: 3px;
+    background: var(--dorado);
+    margin: 14px auto 0;
+    border-radius: 2px;
+  }
+
+  /* ── PRODUCTS ── */
+  .products {
+    padding: 80px 0;
+    background: var(--gris);
+  }
+  .container { max-width: 1200px; margin: auto; padding: 0 24px; }
+  .tabs {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+  }
+  .tab {
+    padding: 10px 22px;
+    border-radius: 30px;
+    border: 1.5px solid var(--gris-medio);
+    background: white;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--texto-suave);
+    cursor: pointer;
+    transition: all .2s;
+  }
+  .tab.active, .tab:hover {
+    background: var(--verde);
+    color: white;
+    border-color: var(--verde);
+  }
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+  }
+  .card {
+    background: white;
+    border-radius: var(--radio);
+    padding: 28px;
+    box-shadow: var(--sombra);
+    transition: transform .25s, box-shadow .25s;
+    cursor: pointer;
+    border: 1.5px solid transparent;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+  }
+  .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 40px rgba(15,74,28,.15);
+    border-color: var(--verde-suave);
+  }
+  .card-ico {
+    width: 52px; height: 52px;
+    border-radius: 12px;
+    background: var(--verde-suave);
+    color: var(--verde);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    margin-bottom: 18px;
+  }
+  .card h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--texto);
+  }
+  .card p {
+    font-size: 13px;
+    color: var(--texto-suave);
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+  .card-link {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--verde);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .card-link i { font-size: 11px; }
+
+  /* ── DIGITAL ── */
+  .digital {
+    padding: 80px 0;
+    background: var(--verde-oscuro);
+    position: relative;
+    overflow: hidden;
+  }
+  .digital::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: rgba(200,153,58,.08);
+  }
+  .digital-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+  .digital-text .section-tag { background: rgba(200,153,58,.15); color: var(--dorado-claro); }
+  .digital-text .section-title { color: white; text-align: left; }
+  .digital-text .section-line { margin: 14px 0 0; }
+  .digital-text p {
+    color: rgba(255,255,255,.75);
+    font-size: 16px;
+    line-height: 1.7;
+    margin: 20px 0 32px;
+  }
+  .digital-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn-gold {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--dorado);
+    color: white;
+    padding: 13px 26px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+    transition: all .2s;
+  }
+  .btn-gold:hover { background: var(--dorado-claro); color: var(--texto); }
+  .btn-outline-white {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    color: white;
+    border: 1.5px solid rgba(255,255,255,.4);
+    padding: 13px 26px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+    transition: all .2s;
+  }
+  .btn-outline-white:hover { border-color: white; background: rgba(255,255,255,.08); }
+  .digital-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .dcard {
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 12px;
+    padding: 22px;
+    transition: all .25s;
+    text-decoration: none;
+  }
+  .dcard:hover { background: rgba(255,255,255,.13); }
+  .dcard-ico { font-size: 26px; color: var(--dorado-claro); margin-bottom: 12px; }
+  .dcard h4 { font-size: 14px; font-weight: 600; color: white; margin-bottom: 6px; }
+  .dcard p { font-size: 12px; color: rgba(255,255,255,.6); line-height: 1.5; }
+
+  /* ── NOTICIAS ── */
+  .noticias {
+    padding: 80px 0;
+    background: white;
+  }
+  .news-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 24px;
+  }
+  .news-card {
+    border-radius: var(--radio);
+    overflow: hidden;
+    box-shadow: var(--sombra);
+    transition: transform .25s;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    background: white;
+    border: 1px solid var(--gris-medio);
+  }
+  .news-card:hover { transform: translateY(-4px); }
+  .news-img {
+    height: 200px;
+    background: var(--verde-suave);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .news-img-placeholder {
+    font-size: 48px;
+    color: var(--verde-claro);
+    opacity: .4;
+  }
+  .news-cat {
+    position: absolute;
+    top: 14px; left: 14px;
+    background: var(--verde);
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 4px;
+  }
+  .news-body { padding: 22px; }
+  .news-date { font-size: 12px; color: var(--texto-suave); margin-bottom: 8px; }
+  .news-body h3 { font-size: 16px; font-weight: 600; line-height: 1.4; margin-bottom: 10px; }
+  .news-body p { font-size: 13px; color: var(--texto-suave); line-height: 1.6; }
+  .ver-mas {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--verde);
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+    margin-top: 32px;
+    padding: 12px 24px;
+    border: 1.5px solid var(--verde);
+    border-radius: 8px;
+    transition: all .2s;
+  }
+  .ver-mas:hover { background: var(--verde); color: white; }
+
+  /* ── STATS ── */
+  .stats {
+    background: var(--verde-suave);
+    padding: 56px 0;
+    border-top: 2px solid rgba(26,110,46,.1);
+    border-bottom: 2px solid rgba(26,110,46,.1);
+  }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    text-align: center;
+  }
+  .stat {
+    padding: 0 24px;
+    border-right: 1px solid rgba(26,110,46,.15);
+  }
+  .stat:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 44px;
+    font-weight: 900;
+    color: var(--verde);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 14px;
+    color: var(--texto-suave);
+    margin-top: 8px;
+    font-weight: 500;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--texto);
+    color: rgba(255,255,255,.8);
+    padding: 64px 0 0;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px;
+    margin-bottom: 48px;
+  }
+  .footer-brand strong {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: white;
+    display: block;
+    margin-bottom: 12px;
+  }
+  .footer-brand p {
+    font-size: 13px;
+    line-height: 1.7;
+    color: rgba(255,255,255,.6);
+    margin-bottom: 20px;
+  }
+  .social-links { display: flex; gap: 10px; }
+  .social-link {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    background: rgba(255,255,255,.08);
+    color: rgba(255,255,255,.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    text-decoration: none;
+    transition: all .2s;
+  }
+  .social-link:hover { background: var(--verde); color: white; }
+  .footer-col h4 {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: white;
+    margin-bottom: 16px;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 10px; }
+  .footer-col a {
+    font-size: 13px;
+    color: rgba(255,255,255,.6);
+    text-decoration: none;
+    transition: color .2s;
+  }
+  .footer-col a:hover { color: var(--dorado-claro); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,.08);
+    padding: 20px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .footer-bottom p { font-size: 12px; color: rgba(255,255,255,.4); }
+  .footer-logos { display: flex; align-items: center; gap: 20px; }
+  .logo-badge {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: rgba(255,255,255,.5);
+    border: 1px solid rgba(255,255,255,.15);
+    padding: 4px 10px;
+    border-radius: 4px;
+  }
+
+  /* ── FLOATING CTA ── */
+  .float-btns {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 200;
+  }
+  .float-btn {
+    width: 52px; height: 52px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 4px 18px rgba(0,0,0,.22);
+    text-decoration: none;
+    transition: transform .2s;
+    position: relative;
+  }
+  .float-btn:hover { transform: scale(1.1); }
+  .float-btn.green { background: var(--verde); }
+  .float-btn.gold { background: var(--dorado); }
+  .float-tooltip {
+    position: absolute;
+    right: 60px;
+    background: var(--texto);
+    color: white;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+    padding: 6px 12px;
+    border-radius: 6px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s;
+  }
+  .float-btn:hover .float-tooltip { opacity: 1; }
+
+  /* ── RESPONSIVE ── */
+  @media(max-width: 900px) {
+    .quick-inner { grid-template-columns: repeat(2, 1fr); }
+    .digital-grid { grid-template-columns: 1fr; gap: 40px; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .stat { border-right: none; padding: 20px; border-bottom: 1px solid rgba(26,110,46,.15); }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+    .nav-links { display: none; }
+    .hero { height: 420px; }
+  }
+  @media(max-width: 600px) {
+    .quick-inner { grid-template-columns: 1fr 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .digital-cards { grid-template-columns: 1fr; }
+    .hero { height: 360px; }
+    .slide-content { padding: 0 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- GOV BAR -->
+<div class="gov-bar">
+  <div class="inner">
+    <span class="gov-logo">🇨🇴 GOV.CO — Gobierno de Colombia</span>
+    <div class="gov-links">
+      <a href="#">Transparencia y acceso a la información</a>
+      <a href="#">Atención y servicios</a>
+      <a href="#">Participa</a>
+    </div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="logo">
+      <div class="logo-icon"><i class="fas fa-seedling"></i></div>
+      <div class="logo-text">
+        <strong>Banco Agrario</strong>
+        <span>de Colombia</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#" class="active">Inicio</a></li>
+      <li><a href="#">Personas</a></li>
+      <li><a href="#">Empresas</a></li>
+      <li><a href="#">Quiénes Somos</a></li>
+      <li><a href="#">Contáctenos</a></li>
+    </ul>
+    <div class="nav-subnav">
+      <a href="https://www.psepagos.co/PSEHostingUI/ShowTicketOffice.aspx?ID=12614" class="btn-pse" target="_blank">Paga tu crédito PSE</a>
+      <a href="#" class="btn-banca"><i class="fas fa-lock"></i> Banca Virtual</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="slides" id="slides">
+    <div class="slide active">
+      <div class="slide-bg" style="background-image: url('https://www.bancoagrario.gov.co/sites/default/files/styles/banner_1680x600/public/2026-05/Banner_Caminos-que-Conectan_1680x600_1.jpg?itok=INtg6yN_');"></div>
+      <div class="slide-content">
+        <span class="slide-tag">Nuevo programa</span>
+        <h1 class="slide-title">Caminos que Conectan el Campo</h1>
+        <p class="slide-desc">Enfoque diferencial para comunidades rurales. Financiamos tu proyecto productivo.</p>
+        <a href="#" class="slide-btn">Conoce más <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+    <div class="slide">
+      <div class="slide-bg" style="background-image: url('https://www.bancoagrario.gov.co/sites/default/files/styles/banner_1680x600/public/2026-05/Banner_decreto%20FN.png.jpg?itok=0PXBm0X9'); background-color: #1a6e2e;"></div>
+      <div class="slide-content">
+        <span class="slide-tag">Información importante</span>
+        <h1 class="slide-title">Decreto 175 de 2026</h1>
+        <p class="slide-desc">Consulta los nuevos lineamientos del sector financiero agropecuario.</p>
+        <a href="#" class="slide-btn">Ver decreto <i class="fas fa-file-pdf"></i></a>
+      </div>
+    </div>
+    <div class="slide">
+      <div class="slide-bg" style="background-image: url('https://www.bancoagrario.gov.co/sites/default/files/styles/banner_1680x600/public/2026-05/Banner_A_Pulso_2.jpg?itok=ix3tnQkQ'); background-color: #0f4a1c;"></div>
+      <div class="slide-content">
+        <span class="slide-tag">Crédito digital</span>
+        <h1 class="slide-title">Crédito a Pulso — 100% en línea</h1>
+        <p class="slide-desc">Solicita tu crédito de libre inversión sin salir de casa, de forma rápida y segura.</p>
+        <a href="https://www.bancoagrario.gov.co/personas/credito-digital-de-libre-inversion" class="slide-btn">Solicitar ahora <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+    <div class="slide">
+      <div class="slide-bg" style="background-image: url('https://www.bancoagrario.gov.co/sites/default/files/styles/banner_1680x600/public/2026-02/tu_voz_importa-02.png.jpg?itok=lGPvQsYM'); background-color: #1a6e2e;"></div>
+      <div class="slide-content">
+        <span class="slide-tag">Transparencia</span>
+        <h1 class="slide-title">Tu Voz Importa</h1>
+        <p class="slide-desc">Canal de transparencia BAC. Reporta aquí tus inquietudes y sugerencias.</p>
+        <a href="#" class="slide-btn">Reportar <i class="fas fa-comment-dots"></i></a>
+      </div>
+    </div>
+  </div>
+  <button class="hero-arrow prev" id="prevBtn"><i class="fas fa-chevron-left"></i></button>
+  <button class="hero-arrow next" id="nextBtn"><i class="fas fa-chevron-right"></i></button>
+  <div class="hero-dots" id="dots">
+    <div class="dot active"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+  </div>
+</section>
+
+<!-- QUICK LINKS -->
+<div class="quick">
+  <div class="quick-inner">
+    <a href="https://www.bancoagrario.gov.co/personas/credito-digital-de-libre-inversion" class="quick-item">
+      <div class="quick-icon"><i class="fas fa-hand-holding-usd"></i></div>
+      <div><div class="quick-label">Solicita tu producto</div><div class="quick-sub">Créditos y cuentas</div></div>
+    </a>
+    <a href="#" class="quick-item">
+      <div class="quick-icon"><i class="fas fa-headset"></i></div>
+      <div><div class="quick-label">Asistente Anita</div><div class="quick-sub">Chat y llamada virtual</div></div>
+    </a>
+    <a href="#" class="quick-item">
+      <div class="quick-icon"><i class="fas fa-map-marker-alt"></i></div>
+      <div><div class="quick-label">Canales de atención</div><div class="quick-sub">Oficinas y cajeros</div></div>
+    </a>
+    <a href="https://www.psepagos.co/PSEHostingUI/ShowTicketOffice.aspx?ID=12614" class="quick-item" target="_blank">
+      <div class="quick-icon"><i class="fas fa-credit-card"></i></div>
+      <div><div class="quick-label">Paga tu crédito</div><div class="quick-sub">Por PSE — rápido y seguro</div></div>
+    </a>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section class="products">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Nuestros servicios</div>
+      <h2 class="section-title">¿Qué necesitas hoy?</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="tabs">
+      <div class="tab active" onclick="filterTab(this,'all')">Todos</div>
+      <div class="tab" onclick="filterTab(this,'credito')">Créditos</div>
+      <div class="tab" onclick="filterTab(this,'ahorro')">Ahorro</div>
+      <div class="tab" onclick="filterTab(this,'pagos')">Pagos</div>
+      <div class="tab" onclick="filterTab(this,'info')">Información</div>
+    </div>
+    <div class="cards-grid">
+      <a href="https://www.bancoagrario.gov.co/personas/credito-digital-de-libre-inversion" class="card" data-cat="credito">
+        <div class="card-ico"><i class="fas fa-coins"></i></div>
+        <h3>Crédito Digital de Libre Inversión</h3>
+        <p>Solicítalo en línea, sin filas. Para productores agropecuarios y personas naturales.</p>
+        <div class="card-link">Ver más <i class="fas fa-arrow-right"></i></div>
+      </a>
+      <a href="#" class="card" data-cat="ahorro">
+        <div class="card-ico"><i class="fas fa-piggy-bank"></i></div>
+        <h3>Cuenta de Ahorro Digital</h3>
+        <p>Abre tu cuenta 100% digital. Sin cuotas de manejo para productores del campo.</p>
+        <div class="card-link">Ver más <i class="fas fa-arrow-right"></i></div>
+      </a>
+      <a href="https://www.psepagos.co/PSEHostingUI/ShowTicketOffice.aspx?ID=12614" class="card" target="_blank" data-cat="pagos">
+        <div class="card-ico"><i class="fas fa-mobile-alt"></i></div>
+        <h3>PSE — Pagos en Línea</h3>
+        <p>Paga tus obligaciones de cartera de forma rápida y segura con PSE.</p>
+        <div class="card-link">Pagar ahora <i class="fas fa-arrow-right"></i></div>
+      </a>
+      <a href="#" class="card" data-cat="info">
+        <div class="card-ico"><i class="fas fa-percentage"></i></div>
+        <h3>Tasas y Tarifas</h3>
+        <p>Consulta nuestros productos y sus condiciones vigentes actualizadas.</p>
+        <div class="card-link">Consultar <i class="fas fa-arrow-right"></i></div>
+      </a>
+      <a href="#" class="card" data-cat="info">
+        <div class="card-ico"><i class="fas fa-hands-helping"></i></div>
+        <h3>Alivios Financieros</h3>
+        <p>Apoyos para productores afectados por fenómenos climáticos u otras emergencias.</p>
+        <div class="card-link">Ver programas <i class="fas fa-arrow-right"></i></div>
+      </a>
+      <a href="#" class="card" data-cat="credito">
+        <div class="card-ico"><i class="fas fa-tractor"></i></div>
+        <h3>Reforma Agraria</h3>
+        <p>Accede a financiación especial para proyectos de reforma agraria y tierra.</p>
+        <div class="card-link">Más información <i class="fas fa-arrow-right"></i></div>
+      </a>
+      <a href="#" class="card" data-cat="pagos">
+        <div class="card-ico"><i class="fas fa-file-invoice-dollar"></i></div>
+        <h3>Convenios Pagos Masivos</h3>
+        <p>Gestiona pagos en masa para nómina, subsidios y transferencias institucionales.</p>
+        <div class="card-link">Ver más <i class="fas fa-arrow-right"></i></div>
+      </a>
+      <a href="#" class="card" data-cat="info">
+        <div class="card-ico"><i class="fas fa-user-check"></i></div>
+        <h3>Actualiza tus Datos</h3>
+        <p>Mantén tu información actualizada para recibir todos nuestros servicios.</p>
+        <div class="card-link">Actualizar <i class="fas fa-arrow-right"></i></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- DIGITAL -->
+<section class="digital">
+  <div class="container">
+    <div class="digital-grid">
+      <div class="digital-text">
+        <div class="section-tag">Banca virtual</div>
+        <h2 class="section-title">Todos tus servicios en un solo lugar</h2>
+        <div class="section-line"></div>
+        <p>La nueva Banca Virtual del Banco Agrario te permite consultar saldos, hacer transferencias, pagar créditos y mucho más desde cualquier dispositivo, las 24 horas del día.</p>
+        <div class="digital-btns">
+          <a href="#" class="btn-gold"><i class="fas fa-laptop"></i> Ingresar a Banca Virtual</a>
+          <a href="#" class="btn-outline-white"><i class="fas fa-lock-open"></i> Registro</a>
+        </div>
+      </div>
+      <div class="digital-cards">
+        <a href="#" class="dcard">
+          <div class="dcard-ico"><i class="fas fa-wallet"></i></div>
+          <h4>Finanzas Abiertas</h4>
+          <p>Información financiera para servicios más accesibles.</p>
+        </a>
+        <a href="https://servicios.bancoagrario.gov.co/contratacion/proc_contratacion.aspx" class="dcard" target="_blank">
+          <div class="dcard-ico"><i class="fas fa-file-contract"></i></div>
+          <h4>Contratación</h4>
+          <p>Consulta procesos de contratación vigentes.</p>
+        </a>
+        <a href="#" class="dcard">
+          <div class="dcard-ico"><i class="fas fa-user-tie"></i></div>
+          <h4>Vinculación laboral</h4>
+          <p>Paso a paso para trabajar con nosotros.</p>
+        </a>
+        <a href="#" class="dcard">
+          <div class="dcard-ico"><i class="fas fa-chart-bar"></i></div>
+          <h4>Informe de Gestión</h4>
+          <p>Informe de gestión y sostenibilidad 2025.</p>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat">
+        <div class="stat-num">+4M</div>
+        <div class="stat-label">Clientes atendidos</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">800+</div>
+        <div class="stat-label">Municipios con presencia</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">60+</div>
+        <div class="stat-label">Años de historia</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Comprometidos con el campo</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NOTICIAS -->
+<section class="noticias">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Últimas noticias</div>
+      <h2 class="section-title">Mantente informado</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="news-grid">
+      <a href="https://www.bancoagrario.gov.co/noticias/informaci%C3%B3n%20sobre%20alivios" class="news-card">
+        <div class="news-img">
+          <span class="news-cat">Alivios</span>
+          <div class="news-img-placeholder"><i class="fas fa-cloud-rain"></i></div>
+        </div>
+        <div class="news-body">
+          <div class="news-date"><i class="far fa-calendar-alt"></i> 08 de mayo, 2026</div>
+          <h3>Banco Agrario ofrece alivios a productores afectados por frente frío e invierno</h3>
+          <p>Conoce las condiciones y requisitos para acceder a los alivios financieros.</p>
+        </div>
+      </a>
+      <a href="https://www.bancoagrario.gov.co/noticias/beneficiariosANT" class="news-card">
+        <div class="news-img">
+          <span class="news-cat">Beneficiarios</span>
+          <div class="news-img-placeholder"><i class="fas fa-users"></i></div>
+        </div>
+        <div class="news-body">
+          <div class="news-date"><i class="far fa-calendar-alt"></i> 29 de abril, 2026</div>
+          <h3>Beneficiarios de títulos de tierras podrán acceder a créditos del Banco Agrario</h3>
+          <p>El Banco extiende sus líneas de crédito a nuevos beneficiarios del programa agrario nacional.</p>
+        </div>
+      </a>
+      <a href="https://www.bancoagrario.gov.co/noticias" class="news-card">
+        <div class="news-img">
+          <span class="news-cat">Decreto</span>
+          <div class="news-img-placeholder"><i class="fas fa-balance-scale"></i></div>
+        </div>
+        <div class="news-body">
+          <div class="news-date"><i class="far fa-calendar-alt"></i> Mayo, 2026</div>
+          <h3>Decreto 175 de 2026: lo que debes saber como cliente del Banco Agrario</h3>
+          <p>Resumen de los principales cambios y cómo afectan a los usuarios del sector financiero rural.</p>
+        </div>
+      </a>
+    </div>
+    <div style="text-align:center; margin-top:40px;">
+      <a href="https://www.bancoagrario.gov.co/noticias" class="ver-mas">Ver todas las noticias <i class="fas fa-arrow-right"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <strong>Banco Agrario de Colombia</strong>
+        <p>Entidad financiera del Estado colombiano comprometida con el desarrollo del campo y el bienestar de las comunidades rurales desde 1999.</p>
+        <div class="social-links">
+          <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Productos</h4>
+        <ul>
+          <li><a href="#">Crédito agropecuario</a></li>
+          <li><a href="#">Cuenta de ahorros digital</a></li>
+          <li><a href="#">CDT</a></li>
+          <li><a href="#">Microcrédito rural</a></li>
+          <li><a href="#">Reforma Agraria</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Servicios</h4>
+        <ul>
+          <li><a href="#">Banca Virtual</a></li>
+          <li><a href="#">PSE Pagos</a></li>
+          <li><a href="#">Asistente Anita</a></li>
+          <li><a href="#">Oficinas y cajeros</a></li>
+          <li><a href="#">Tasas y tarifas</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Institución</h4>
+        <ul>
+          <li><a href="#">Quiénes somos</a></li>
+          <li><a href="#">Transparencia</a></li>
+          <li><a href="#">Contratación</a></li>
+          <li><a href="#">Informes de gestión</a></li>
+          <li><a href="#">Contáctenos</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Banco Agrario de Colombia. Todos los derechos reservados. Vigilado por la Superintendencia Financiera de Colombia.</p>
+      <div class="footer-logos">
+        <span class="logo-badge">GOV.CO</span>
+        <span class="logo-badge">COLOMBIA</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING BUTTONS -->
+<div class="float-btns">
+  <a href="#" class="float-btn green">
+    <i class="fas fa-headset"></i>
+    <span class="float-tooltip">Asistente Anita</span>
+  </a>
+  <a href="https://www.bancoagrario.gov.co/Solicita-tu-producto" class="float-btn gold">
+    <i class="fas fa-hand-pointer"></i>
+    <span class="float-tooltip">Solicita tu producto</span>
+  </a>
+</div>
+
+<script>
+  // SLIDER
+  let current = 0;
+  const slides = document.querySelectorAll('.slide');
+  const dots = document.querySelectorAll('.dot');
+  let timer;
+
+  function goTo(n) {
+    slides[current].classList.remove('active');
+    dots[current].classList.remove('active');
+    current = (n + slides.length) % slides.length;
+    slides[current].classList.add('active');
+    dots[current].classList.add('active');
+    document.getElementById('slides').style.transform = `translateX(-${current * 100}%)`;
+  }
+
+  function startAuto() {
+    timer = setInterval(() => goTo(current + 1), 6000);
+  }
+
+  document.getElementById('prevBtn').onclick = () => { clearInterval(timer); goTo(current - 1); startAuto(); };
+  document.getElementById('nextBtn').onclick = () => { clearInterval(timer); goTo(current + 1); startAuto(); };
+  dots.forEach((d, i) => d.onclick = () => { clearInterval(timer); goTo(i); startAuto(); });
+  startAuto();
+
+  // TABS FILTER
+  function filterTab(el, cat) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+    document.querySelectorAll('.card').forEach(c => {
+      c.style.display = (cat === 'all' || c.dataset.cat === cat) ? 'block' : 'none';
+    });
+  }
+
+  // SCROLL REVEAL
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.card, .news-card, .dcard, .stat').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity .5s ease, transform .5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
